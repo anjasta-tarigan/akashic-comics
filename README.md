@@ -1,56 +1,161 @@
-# Welcome to your Expo app 👋
+# 📚 Akashic Comics
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Android-only comic reader app** with vertical webtoon scroll, multi-source aggregation, push notifications, and local-first privacy.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+| Feature | Description |
+|---------|-------------|
+| 📖 **Vertical Webtoon Reader** | Full chapter preload, smooth scroll, tap-to-toggle controls, chapter navigation |
+| 🌏 **Multi-Source** | Komikku (Indonesian) + MangaDex (Global/English) with smart deduplication |
+| 🔔 **Push Notifications** | Expo Push + BackgroundFetch — get alerted when followed series release new chapters |
+| 🔖 **Bookmarks & History** | Per-comic position (chapter + scroll %), unlimited reading history (capped at 1000) |
+| ❤️ **Library / Follow** | Follow series, quick "Continue Reading" carousel, unfollow anytime |
+| 🔍 **Search & Discovery** | Debounced search, Popular/Latest tabs, genre filtering |
+| 📱 **Android Optimized** | NativeTabs bottom nav, predictive back disabled, edge-to-edge |
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🏗 Architecture
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── api/           # Komikku & MangaDex clients, unified with deduplication
+├── components/    # ComicCard, VerticalReader, themed UI
+├── constants/     # Theme, spacing, colors
+├── hooks/         # useComics, useStorage, useNotifications
+├── screens/       # Home, Search, Library, History, ComicDetail, Reader
+├── storage/       # MMKV (fast) + AsyncStorage (large data)
+├── types/         # Complete domain types (Comic, Chapter, Bookmark, etc.)
+└── app/           # Expo Router routes (file-based)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+**Stack**: Expo SDK 58 · React Native 0.88 · Expo Router · TypeScript · MMKV · expo-image
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 🚀 Quick Start
 
-## Learn more
+### Prerequisites
+- Node.js 20+
+- Expo CLI: `npm i -g expo-cli`
+- EAS CLI: `npm i -g eas-cli`
+- Android device/emulator (or EAS cloud build)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Local Development
+```bash
+# Install dependencies
+npm install
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Start dev server
+npx expo start
 
-## Join the community
+# Run on Android (requires Android Studio + SDK)
+npx expo run:android
+```
 
-Join our community of developers creating universal apps.
+### Cloud Build (Recommended)
+```bash
+# Login to Expo
+npx eas-cli@latest login
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Build development APK
+npx eas-cli@latest build --platform android --profile development
+
+# Build production AAB
+npx eas-cli@latest build --platform android --profile production
+```
+
+---
+
+## 📦 Project Structure
+
+```
+akashic-comics/
+├── app.json              # Expo config (permissions, plugins, newArchEnabled)
+├── eas.json              # EAS build profiles
+├── package.json
+├── GLOSSARY.md           # Domain terminology
+├── assets/               # Icons, splash, sounds
+└── src/
+    ├── api/
+    │   ├── client.ts     # Unified API client with deduplication
+    │   └── sources.ts    # Source configs & TypeScript interfaces
+    ├── components/
+    │   ├── reader/VerticalReader.tsx   # Core reading experience
+    │   └── ui/ComicCard.tsx            # Grid/list/featured variants
+    ├── hooks/
+    │   ├── useComics.ts                # Home, search, detail, chapters
+    │   ├── useStorage.ts               # Bookmarks, history, follows
+    │   └── useNotifications.ts         # Push + background fetch
+    ├── screens/                        # All 6 screens
+    ├── storage/index.ts                # MMKV + AsyncStorage wrapper
+    └── types/index.ts                  # Core interfaces
+```
+
+---
+
+## 🔧 Configuration
+
+### Push Notifications
+1. Create Expo project: `npx expo login` → link project
+2. Replace `'your-expo-project-id'` in `src/hooks/useNotifications.ts:12`
+3. Rebuild: `eas build --platform android`
+
+### Source Priority (Deduplication)
+| Source | Priority | Region |
+|--------|----------|--------|
+| MangaDex | 100 | Global (English) |
+| Komikku | 90 | Indonesia |
+| Komikindo | 85 | Indonesia |
+
+Higher priority = preferred cover/chapters when merging duplicates.
+
+---
+
+## 📱 Android Permissions
+
+```json
+[
+  "RECEIVE_BOOT_COMPLETED",
+  "VIBRATE",
+  "WAKE_LOCK",
+  "USE_EXACT_ALARM",
+  "SCHEDULE_EXACT_ALARM"
+]
+```
+Required for BackgroundFetch (15min minimum interval) and push notifications.
+
+---
+
+## 🌿 Branching Strategy
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Production-ready, tagged releases only |
+| `development` | Active development, PR target |
+
+**Rule**: All changes via PR to `development` → PR to `main` for releases.
+
+---
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE)
+
+---
+
+## 🙏 Acknowledgments
+
+- **Komikku API** — Indonesian comic data
+- **MangaDex API** — Global manga database
+- **Expo** — Universal React Native framework
+- **MMKV** — High-performance key-value storage
+
+---
+
+<p align="center">
+  Made with ❤️ for comic readers everywhere
+</p>
