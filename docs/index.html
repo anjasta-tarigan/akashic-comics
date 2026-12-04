@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Akashic Comics - Android comic reader with vertical scroll, multi-source aggregation, and push notifications">
+    <title>Akashic Comics 📚</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+        .container { max-width: 800px; width: 100%; text-align: center; }
+        .logo { width: 120px; height: 120px; border-radius: 24px; background: linear-gradient(180deg, #3C9FFE, #0274DF); margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; box-shadow: 0 20px 40px rgba(60, 159, 254, 0.3); }
+        h1 { font-size: 3rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, #3C9FFE, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .tagline { font-size: 1.25rem; color: #aaa; margin-bottom: 3rem; line-height: 1.6; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 3rem 0; text-align: left; }
+        .feature { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .feature:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(60, 159, 254, 0.2); border-color: rgba(60, 159, 254, 0.3); }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .feature-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .feature-desc { color: #888; font-size: 0.95rem; line-height: 1.5; }
+        .buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 12px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #3C9FFE, #0274DF); color: #fff; border: none; }
+        .btn-primary:hover { box-shadow: 0 8px 24px rgba(60, 159, 254, 0.4); transform: translateY(-2px); }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(60, 159, 254, 0.5); }
+        .tech-stack { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .tech-stack h3 { margin-bottom: 1rem; color: #888; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+        .tech-tag { background: rgba(60, 159, 254, 0.15); color: #3C9FFE; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        footer { margin-top: 4rem; color: #555; font-size: 0.9rem; }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .tagline { font-size: 1rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📚</div>
+        <h1>Akashic Comics</h1>
+        <p class="tagline">Android-only comic reader with vertical webtoon scroll, multi-source aggregation (Komikku + MangaDex), push notifications for new chapters, and local-first privacy.</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📖</div>
+                <div class="feature-title">Vertical Webtoon Reader</div>
+                <div class="feature-desc">Full chapter preload, smooth scroll tracking, tap-to-toggle controls, swipe chapter navigation</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌏</div>
+                <div class="feature-title">Multi-Source Aggregation</div>
+                <div class="feature-desc">Komikku (Indonesian) + MangaDex (Global) with smart deduplication by title+author</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔔</div>
+                <div class="feature-title">Push Notifications</div>
+                <div class="feature-desc">Expo Push + BackgroundFetch — instant alerts when followed series release new chapters</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔖</div>
+                <div class="feature-title">Bookmarks & History</div>
+                <div class="feature-desc">Per-comic position (chapter + scroll %), unlimited reading history (1000 entries)</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">❤️</div>
+                <div class="feature-title">Follow & Library</div>
+                <div class="feature-desc">Follow series, continue reading carousel, quick unfollow, source selector per comic</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">Search & Discovery</div>
+                <div class="feature-desc">Debounced search, Popular/Latest tabs, genre filtering, horizontal comic grids</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="https://github.com/anjasta-tarigan/akashic-comics" class="btn btn-primary" target="_blank">
+                ⭐ View on GitHub
+            </a>
+            <a href="https://github.com/anjasta-tarigan/akashic-comics/releases" class="btn btn-secondary" target="_blank">
+                📥 Download APK
+            </a>
+        </div>
+
+        <div class="tech-stack">
+            <h3>Built With</h3>
+            <div class="tech-tags">
+                <span class="tech-tag">Expo SDK 58</span>
+                <span class="tech-tag">React Native 0.88</span>
+                <span class="tech-tag">Expo Router</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">MMKV</span>
+                <span class="tech-tag">expo-image</span>
+                <span class="tech-tag">EAS Build</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>MIT Licensed • Made for comic readers everywhere</p>
+            <p><a href="https://github.com/anjasta-tarigan/akashic-comics" style="color: #3C9FFE;" target="_blank">github.com/anjasta-tarigan/akashic-comics</a></p>
+        </footer>
+    </div>
+</body>
+</html>
